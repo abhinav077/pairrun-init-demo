@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/abhinav077/pairrun/main/schema/pairrun.schema.json
+#
+# pairrun's settings: https://github.com/abhinav077/pairrun#readme
+version: 1
+
+app:
+  build: npm ci && npm run build
+  start: npm start  # must listen on $PORT
+  services: docker-compose.db.yml  # backing services only (the database)
+  ready: /healthz  # polled until it answers 200
+  seed: npm run seed
+  database:
+    service: db  # Postgres 15+: reset between runs, queries counted
+    url_env: DATABASE_URL  # pairrun sets it to each side's database
+
+flows:
+  - perf/home.spec.ts
+
+# Warn-only to start. Measure the noise first (README: "Warn-only, then blocking").
+blocking: off
