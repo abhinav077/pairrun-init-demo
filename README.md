@@ -160,3 +160,4 @@ npm run check:planted   # every planted regression shows up, each in its own sig
 - `/healthz` answers as soon as the app can reach the database, even before it's seeded.
 - The Compose files publish their ports (3000 and 5433) on this machine only, not to your network: the database password is in the files.
 - After changing `src/db/schema.ts`, run `npm run db:generate` to write the next migration into `drizzle/`.
+
